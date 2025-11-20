@@ -3,6 +3,13 @@ import { createTable } from './table.js';
 import { createSofa } from './sofa.js';
 import { createTV } from './tv.js';
 import { addLights } from './lights.js';
+import { createLamp } from './lamp.js';
+import { createWindow } from './window.js';
+import { createCarpet } from './carpet.js';
+import { createCloset } from './closet.js';
+import { createNightstand } from './nightstand.js';
+import { createRoundCarpet } from './roundCarpet.js';
+import { createDesk } from './desk.js';
 
 const canvas = document.getElementById('three-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -20,7 +27,7 @@ camera.position.set(0, 4.5, 8);
 const room = new THREE.Group();
 scene.add(room);
 
-const floorMat = new THREE.MeshStandardMaterial({ color: 0xff7fbc, metalness: 0.2, roughness: 0.5 });
+const floorMat = new THREE.MeshStandardMaterial({ color: 0xff7fbc, metalness: 0.5, roughness: 0.5,  side: THREE.DoubleSide});
 const floorGeo = new THREE.BoxGeometry(12, 0.1, 10);
 const floor = new THREE.Mesh(floorGeo, floorMat);
 floor.receiveShadow = true;
@@ -52,13 +59,47 @@ table.position.set(1.5, 0, 1.5);
 scene.add(table);
 
 const sofa = createSofa();
-sofa.position.set(3.5, 0, -1.5);
-sofa.rotation.y = -Math.PI * 0.25;
+sofa.position.set(3.5, 0, 3);
+sofa.rotation.y = -Math.PI * -5.3;
+
 scene.add(sofa);
 
 const tv = createTV();
-tv.position.set(0, 2.2, -4.95);
+tv.position.set(1.8, 3, -4.95);
+tv.scale.set(2, 1.5, 1); 
+
 scene.add(tv);
+
+const desk = createDesk();
+desk.position.set(2.5, 0, -3.2);
+
+const lamp = createLamp();
+lamp.position.set(-5.5, 0, -3.2); 
+scene.add(lamp);
+
+const windowRect = createWindow();
+windowRect.rotation.y = Math.PI / 2;
+windowRect.position.set(-5.8, 3, 0); 
+
+
+const nightstand = createNightstand();
+nightstand.position.set(-0.5 , 0, -2.9);
+
+const carpet = createCarpet();
+carpet.position.set(-3, 0.2, 1.5); 
+scene.add(carpet);
+
+const closet = createCloset();
+closet.position.set(5, 1.9, -1.5);
+closet.rotation.set(0,4.8,0)
+scene.add(closet);
+
+
+const lampClone = lamp.clone();
+lampClone.position.set(5, 0, 2);
+
+const roundCarpet = createRoundCarpet();
+roundCarpet.position.set(3, 0.2, 3);
 
 addLights(scene);
 
@@ -76,20 +117,27 @@ function onResize(){
 const sceneGroup = new THREE.Group();
 scene.add(sceneGroup);
 
-sceneGroup.add(room);      // ya contiene piso y paredes
+sceneGroup.add(room);      
 sceneGroup.add(bed);
 sceneGroup.add(table);
 sceneGroup.add(sofa);
 sceneGroup.add(tv);
-
+sceneGroup.add(carpet);
+sceneGroup.add(lamp);
+sceneGroup.add(windowRect);
+sceneGroup.add(closet);
+sceneGroup.add(nightstand);
+sceneGroup.add(lampClone);
+sceneGroup.add(roundCarpet);
+sceneGroup.add(desk);
 
 const clock = new THREE.Clock();
 
 function animate(){
   const elapsed = clock.getElapsedTime();
 
-// Oscilación suave entre -max y +max usando seno
-  const maxAngle = Math.PI * 0.25; // 45 grados
+
+  const maxAngle = Math.PI * 0.25; 
   sceneGroup.rotation.y = Math.sin(elapsed * 0.5) * maxAngle;
   renderer.render(scene, camera);
   requestAnimationFrame(animate);
